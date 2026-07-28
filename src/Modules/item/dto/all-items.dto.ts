@@ -10,11 +10,11 @@ export class AllItemsDto {
   @Expose()
   description: string;
 
-  @Transform(({ obj }) => obj.category?.parent?.name)
+  @Transform(({ obj }) => obj.category?.parent?.name ?? null)
   @Expose()
   category: string;
 
-  @Transform(({ obj }) => obj.category?.name)
+  @Transform(({ obj }) => obj.category?.name ?? null)
   @Expose()
   subCategory: string;
 

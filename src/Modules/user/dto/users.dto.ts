@@ -12,11 +12,9 @@ export class UsersDto {
   @Expose()
   name: string;
 
-  @Transform(({ obj }) =>
-    obj?.role?.role === 'superadmin'
-      ? obj?.organization?.name
-      : obj?.department?.name,
-  )
+  @Transform(({ obj }) => {
+    return obj?.department?.name ?? obj?.organization?.name ?? null;
+  })
   @Expose()
   relation: string;
 

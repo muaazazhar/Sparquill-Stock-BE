@@ -184,7 +184,7 @@ export class ItemsService {
       .orderBy('COUNT(item.assigned_to)', 'ASC')
       .getRawMany();
 
-    const currentMonthCount = await this.repo
+    const currentMonthRaw = await this.repo
       .createQueryBuilder('item')
       .select('COUNT(*) AS count')
       .innerJoin(Category, 'subCategory', 'subCategory.id = item.categoryId')
@@ -194,6 +194,8 @@ export class ItemsService {
         organizationId: user.organizationId,
       })
       .getRawOne();
+
+    const currentMonthCount = Number(currentMonthRaw?.count ?? 0);
 
     monthlyCount.forEach((element) => {
       totalCount += +element.Assigned + +element.Unassigned;
