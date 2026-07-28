@@ -1,6 +1,7 @@
 [build]
 builder = "NIXPACKS"
-buildCommand = "npm ci && npm run build"
+# Do not run npm ci here. Nixpacks caches node_modules/.cache and npm ci fails with EBUSY.
+buildCommand = "npm install --no-audit --no-fund && npm run build"
 
 [deploy]
 startCommand = "npm run start:prod"

@@ -1,9 +1,9 @@
-# Force npm so Nixpacks does not pick up a stale pnpm lockfile.
+# Avoid npm ci on Railway: it tries to wipe node_modules/.cache (EBUSY with Nixpacks cache mounts).
 [phases.setup]
 nixPkgs = ["nodejs_20", "npm-10_x"]
 
 [phases.install]
-cmds = ["npm ci"]
+cmds = ["npm install --no-audit --no-fund"]
 
 [phases.build]
 cmds = ["npm run build"]
