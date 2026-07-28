@@ -18,8 +18,8 @@ Migrations run automatically:
 1. Create a new Railway project and add a **PostgreSQL** plugin.
 2. Deploy this repo (`NovaFlow-BE`) as a service.
 3. Railway will use `railway.toml` / `railway.json`:
-   - Build: `pnpm install --frozen-lockfile && pnpm run build`
-   - Start: `pnpm run start:prod` (migrations + API)
+   - Build: `npm ci && npm run build`
+   - Start: `npm run start:prod` (migrations + API)
    - Health check: `GET /health`
 4. Set environment variables on the API service:
 
