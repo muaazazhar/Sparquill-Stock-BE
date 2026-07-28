@@ -1,19 +1,29 @@
 /**
- * Runs after `nest build`.
- * On Railway/CI, applies migrations automatically.
- * Locally, skip unless RUN_MIGRATE_ON_BUILD=true.
+ * Optional postbuild migration hook.
+ * On Railway, DB is often unavailable during image build (ECONNREFUSED to localhost),
+ * so migrations run in `npm run start:prod` instead.
+ *
+ * Force build-time migrations only when explicitly requested AND a DB target exists:
+ *   RUN_MIGRATE_ON_BUILD=true
  */
 const { spawnSync } = require('child_process');
 const path = require('path');
 
-const shouldMigrate =
-  process.env.RUN_MIGRATE_ON_BUILD === 'true' ||
-  Boolean(process.env.RAILWAY_ENVIRONMENT) ||
-  process.env.CI === 'true';
+const forceMigrate = process.env.RUN_MIGRATE_ON_BUILD === 'true';
+const hasDatabase =
+  Boolean(process.env.DATABASE_URL) ||
+  (Boolean(process.env.DB_HOST) && process.env.DB_HOST !== 'localhost');
 
-if (!shouldMigrate) {
+if (!forceMigrate) {
   console.log(
-    '[NovaFlow] Skipping postbuild migrations (set RUN_MIGRATE_ON_BUILD=true to force).',
+    '[NovaFlow] Skipping postbuild migrations (they run on start:prod).',
+  );
+  process.exit(0);
+}
+
+if (!hasDatabase) {
+  console.log(
+    '[NovaFlow] Skipping postbuild migrations: DATABASE_URL / remote DB_HOST not set.',
   );
   process.exit(0);
 }

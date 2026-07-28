@@ -10,8 +10,10 @@
 
 Migrations run automatically:
 
-1. **After build** on Railway (`postbuild` when `RAILWAY_ENVIRONMENT` is set)
-2. **On every start** via `npm run start:prod`
+1. **On every start** via `npm run start:prod` (recommended on Railway)
+2. **During build** only if you set `RUN_MIGRATE_ON_BUILD=true` and `DATABASE_URL` is available
+
+> Railway builds usually cannot reach Postgres, so do not rely on build-time migrations.
 
 ## 1. Railway (backend)
 
