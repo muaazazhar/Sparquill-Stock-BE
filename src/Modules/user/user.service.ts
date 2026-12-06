@@ -205,7 +205,8 @@ export class UserService {
     return this.repo.save(user);
   }
 
-  async remove(id: number) {
+  async remove(id: number, authUser: AuthUser) {
+    await this.findOne(id, authUser); // org admins may only delete users in their own organization
     const user = assertFound(
       await this.repo.findOne({
         relations: { complaint: true, photo: true },
@@ -263,7 +264,8 @@ export class UserService {
         'If this email is registered, a NovaFlow verification code has been sent to your inbox.',
     };
     const user = await this.findByEmail(email);
-    if (!user) {
+    // Demo logins are shared: never issue reset codes for them.
+    if (!user || user.isDemo) {
       return generic;
     }
 
@@ -292,7 +294,7 @@ export class UserService {
       throw new BadRequestException('OTP and new password are required');
     }
     const user = await this.findByEmail(email);
-    if (!user?.otp) {
+    if (!user?.otp || user.isDemo) {
       throw new BadRequestException('Invalid or expired verification code');
     }
 

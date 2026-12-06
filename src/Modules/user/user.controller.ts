@@ -105,7 +105,7 @@ export class UserController {
   @Roles(Role.SuperAdmin, Role.Admin)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.userService.remove(+id);
+  remove(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.userService.remove(+id, user);
   }
 }

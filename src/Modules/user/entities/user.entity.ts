@@ -62,6 +62,10 @@ export class User {
   @Column({ nullable: true })
   otp: string;
 
+  /** Read-only showcase login: may sign in and read, never write. */
+  @Column({ default: false })
+  isDemo: boolean;
+
   @CreateDateColumn()
   created_at: Date;
 

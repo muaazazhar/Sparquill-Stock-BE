@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { DemoModeInterceptor } from '../common/demo/demo-mode.interceptor';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { RoleModule } from './role/role.module';
@@ -53,6 +55,6 @@ import {
     AccessRequestModule,
   ],
   controllers: [],
-  providers: [],
+  providers: [{ provide: APP_INTERCEPTOR, useClass: DemoModeInterceptor }],
 })
 export class AppModule {}
