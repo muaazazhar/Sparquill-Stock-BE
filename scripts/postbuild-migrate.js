@@ -16,14 +16,14 @@ const hasDatabase =
 
 if (!forceMigrate) {
   console.log(
-    '[NovaFlow] Skipping postbuild migrations (they run on start:prod).',
+    '[Sparquill Stock] Skipping postbuild migrations (they run on start:prod).',
   );
   process.exit(0);
 }
 
 if (!hasDatabase) {
   console.log(
-    '[NovaFlow] Skipping postbuild migrations: DATABASE_URL / remote DB_HOST not set.',
+    '[Sparquill Stock] Skipping postbuild migrations: DATABASE_URL / remote DB_HOST not set.',
   );
   process.exit(0);
 }

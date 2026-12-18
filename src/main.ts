@@ -10,7 +10,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
   const isProd = configService.get<string>('NODE_ENV') === 'production';
-  const appName = configService.get<string>('APP_NAME') || 'NovaFlow';
+  const appName = configService.get<string>('APP_NAME') || 'Sparquill Stock';
   const frontendUrl = configService.get<string>('FRONTEND_URL');
   const corsOrigins = configService.get<string>('CORS_ORIGINS');
   const allowedOrigins = [

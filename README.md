@@ -1,6 +1,6 @@
-# NovaFlow API
+# Sparquill Stock API
 
-NestJS backend for the NovaFlow inventory operations platform.
+NestJS backend for the Sparquill Stock inventory operations platform.
 
 ## Scripts
 

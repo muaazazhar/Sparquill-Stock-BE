@@ -11,7 +11,7 @@ export class CreateAccessRequestDto {
   @IsEmail()
   email: string;
 
-  @ApiProperty({ example: 'Nova' })
+  @ApiProperty({ example: 'Maya' })
   @IsString()
   @MinLength(2)
   organization: string;

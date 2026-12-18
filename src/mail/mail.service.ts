@@ -19,7 +19,7 @@ export class MailService {
     const apiKey = this.configService.get<string>('RESEND_API_KEY');
     this.from =
       this.configService.get<string>('EMAIL_FROM') ||
-      'NovaFlow <onboarding@resend.dev>';
+      'Sparquill Stock <onboarding@resend.dev>';
     this.frontendUrl = this.configService.get<string>('FRONTEND_URL') || '';
     this.resend = apiKey ? new Resend(apiKey) : null;
   }

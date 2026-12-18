@@ -7,7 +7,7 @@ export const envValidationSchema = Joi.object({
   // Railway injects PORT; SERVER_PORT kept for local/dev
   PORT: Joi.number().optional(),
   SERVER_PORT: Joi.number().default(3000),
-  APP_NAME: Joi.string().default('NovaFlow'),
+  APP_NAME: Joi.string().default('Sparquill Stock'),
   APP_URL: Joi.string().uri().optional().allow(''),
   FRONTEND_URL: Joi.string().uri().required(),
   CORS_ORIGINS: Joi.string().optional().allow(''),
@@ -46,7 +46,7 @@ export const envValidationSchema = Joi.object({
   EMAIL: Joi.string().optional().allow(''),
   SEND_GRID_API_KEY: Joi.string().optional().allow(''),
 
-  ADMIN_NAME: Joi.string().default('NovaFlow Admin'),
+  ADMIN_NAME: Joi.string().default('Sparquill Stock Admin'),
   ADMIN_EMAIL: Joi.string().email().required(),
   ADMIN_PASSWORD: Joi.string().min(8).required(),
   ADMIN_ROLE: Joi.string().valid('admin', 'superadmin').default('superadmin'),

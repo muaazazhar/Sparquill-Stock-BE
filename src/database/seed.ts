@@ -42,7 +42,7 @@ async function seed() {
   );
 
   await dataSource.initialize();
-  console.log('Connected. Seeding NovaFlow database...');
+  console.log('Connected. Seeding Sparquill Stock database...');
 
   const roleRepo = dataSource.getRepository(Role);
   const userRepo = dataSource.getRepository(User);
@@ -66,10 +66,10 @@ async function seed() {
   }
 
   const adminEmail = (
-    process.env.ADMIN_EMAIL || 'admin@novaflow.app'
+    process.env.ADMIN_EMAIL || 'admin@stock.sparquill.com'
   ).toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'NovaFlowAdmin1!';
-  const adminName = process.env.ADMIN_NAME || 'NovaFlow Admin';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'StockAdmin1!';
+  const adminName = process.env.ADMIN_NAME || 'Sparquill Stock Admin';
   const adminRoleName =
     process.env.ADMIN_ROLE === 'admin' ? 'admin' : 'superadmin';
 

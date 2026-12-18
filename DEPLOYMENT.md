@@ -1,4 +1,4 @@
-# NovaFlow API — Railway + Vercel deployment
+# Sparquill Stock API — Railway + Vercel deployment
 
 ## Architecture
 
@@ -27,7 +27,7 @@ Migrations run automatically:
 
 ```env
 NODE_ENV=production
-APP_NAME=NovaFlow
+APP_NAME=Sparquill Stock
 APP_URL=https://YOUR-API.up.railway.app
 FRONTEND_URL=https://YOUR-APP.vercel.app
 CORS_ORIGINS=https://YOUR-APP.vercel.app
@@ -39,11 +39,11 @@ DATABASE_URL=${{Postgres.DATABASE_URL}}
 JWT_SECRET=use-a-long-random-secret-at-least-32-chars
 JWT_EXPIRES_IN=1d
 
-EMAIL_FROM=NovaFlow <onboarding@resend.dev>
+EMAIL_FROM=Sparquill Stock <onboarding@resend.dev>
 RESEND_API_KEY=re_xxxxxxxx
 
-ADMIN_NAME=NovaFlow Admin
-ADMIN_EMAIL=admin@novaflow.app
+ADMIN_NAME=Sparquill Stock Admin
+ADMIN_EMAIL=admin@stock.sparquill.com
 ADMIN_PASSWORD=change-me-strong-password
 ADMIN_ROLE=superadmin
 ```

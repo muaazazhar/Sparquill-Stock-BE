@@ -261,7 +261,7 @@ export class UserService {
     const generic = {
       success: true,
       message:
-        'If this email is registered, a NovaFlow verification code has been sent to your inbox.',
+        'If this email is registered, a Sparquill Stock verification code has been sent to your inbox.',
     };
     const user = await this.findByEmail(email);
     // Demo logins are shared: never issue reset codes for them.
@@ -283,7 +283,7 @@ export class UserService {
       otp,
     });
     if (!sent && process.env.NODE_ENV !== 'production') {
-      console.log(`[NovaFlow] Password reset OTP for ${user.email}: ${otp}`);
+      console.log(`[Sparquill Stock] Password reset OTP for ${user.email}: ${otp}`);
     }
     await this.repo.save(user);
     return generic;

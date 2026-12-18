@@ -12,7 +12,7 @@ export class HealthController {
     return {
       success: true,
       status: 'ok',
-      service: this.configService.get<string>('APP_NAME') || 'NovaFlow',
+      service: this.configService.get<string>('APP_NAME') || 'Sparquill Stock',
       timestamp: new Date().toISOString(),
     };
   }

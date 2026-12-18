@@ -1,14 +1,14 @@
 const BRAND = {
-  product: 'NovaFlow',
-  company: 'Novalith Labs',
-  primary: '#2563eb',
-  secondary: '#7c3aed',
-  accent: '#06b6d4',
-  text: '#0f172a',
-  muted: '#64748b',
-  background: '#f8fafc',
+  product: 'Sparquill Stock',
+  company: 'Sparquill',
+  primary: '#0f7a5f',
+  secondary: '#52615a',
+  accent: '#1f6f8b',
+  text: '#16191d',
+  muted: '#5f6368',
+  background: '#f7f6f2',
   surface: '#ffffff',
-  border: '#e2e8f0',
+  border: '#e3e1db',
 };
 
 function escapeHtml(value: string) {
@@ -31,7 +31,7 @@ function layout(options: {
   const cta = frontendUrl
     ? `<tr>
         <td style="padding: 8px 32px 28px;">
-          <a href="${escapeHtml(frontendUrl)}" style="display:inline-block;background:linear-gradient(135deg,${BRAND.primary},${BRAND.secondary});color:#fff;text-decoration:none;font-family:Inter,Segoe UI,sans-serif;font-size:14px;font-weight:700;padding:12px 22px;border-radius:10px;">
+          <a href="${escapeHtml(frontendUrl)}" style="display:inline-block;background:${BRAND.primary};color:#fff;text-decoration:none;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:14px;font-weight:700;padding:12px 22px;border-radius:10px;">
             Open ${BRAND.product}
           </a>
         </td>
@@ -54,29 +54,29 @@ function layout(options: {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:${BRAND.surface};border:1px solid ${BRAND.border};border-radius:18px;overflow:hidden;">
           <tr>
-            <td style="background:linear-gradient(135deg,${BRAND.primary},${BRAND.secondary});padding:28px 32px;">
-              <div style="font-family:Manrope,Segoe UI,sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.8);">
+            <td style="background:${BRAND.primary};padding:28px 32px;">
+              <div style="font-family:Host Grotesk,Segoe UI,sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.8);">
                 ${BRAND.company}
               </div>
-              <div style="font-family:Manrope,Segoe UI,sans-serif;font-size:28px;font-weight:800;color:#fff;margin-top:6px;">
+              <div style="font-family:Host Grotesk,Segoe UI,sans-serif;font-size:28px;font-weight:800;color:#fff;margin-top:6px;">
                 ${BRAND.product}
               </div>
             </td>
           </tr>
           <tr>
-            <td style="padding:28px 32px 8px;font-family:Inter,Segoe UI,sans-serif;color:${BRAND.text};">
+            <td style="padding:28px 32px 8px;font-family:Host Grotesk,Segoe UI,sans-serif;color:${BRAND.text};">
               ${options.bodyHtml}
             </td>
           </tr>
           ${cta}
           <tr>
-            <td style="padding:0 32px 28px;font-family:Inter,Segoe UI,sans-serif;font-size:12px;line-height:1.6;color:${BRAND.muted};">
+            <td style="padding:0 32px 28px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:12px;line-height:1.6;color:${BRAND.muted};">
               This message was sent by ${BRAND.product} from ${BRAND.company}.
               If you did not expect this email, you can ignore it.
             </td>
           </tr>
         </table>
-        <div style="font-family:Inter,Segoe UI,sans-serif;font-size:11px;color:${BRAND.muted};margin-top:16px;">
+        <div style="font-family:Host Grotesk,Segoe UI,sans-serif;font-size:11px;color:${BRAND.muted};margin-top:16px;">
           © ${year} ${BRAND.company}. All rights reserved.
         </div>
       </td>
@@ -101,7 +101,7 @@ export function welcomeAccountEmail(params: {
     preview: `Your ${BRAND.product} account is ready.`,
     frontendUrl: params.frontendUrl,
     bodyHtml: `
-      <h1 style="margin:0 0 12px;font-family:Manrope,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
+      <h1 style="margin:0 0 12px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
         Welcome, ${name}
       </h1>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${BRAND.muted};">
@@ -109,9 +109,9 @@ export function welcomeAccountEmail(params: {
       </p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${BRAND.background};border:1px solid ${BRAND.border};border-radius:12px;margin:0 0 16px;">
         <tr>
-          <td style="padding:16px 18px;font-family:Inter,Segoe UI,sans-serif;font-size:14px;color:${BRAND.text};">
+          <td style="padding:16px 18px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:14px;color:${BRAND.text};">
             <div style="margin-bottom:8px;"><strong>Login email</strong><br/><span style="color:${BRAND.muted};">${loginEmail}</span></div>
-            <div><strong>Temporary password</strong><br/><span style="font-family:JetBrains Mono,ui-monospace,monospace;letter-spacing:0.04em;color:${BRAND.primary};">${temporaryPassword}</span></div>
+            <div><strong>Temporary password</strong><br/><span style="font-family:Atkinson Hyperlegible Mono,ui-monospace,monospace;letter-spacing:0.04em;color:${BRAND.primary};">${temporaryPassword}</span></div>
           </td>
         </tr>
       </table>
@@ -138,14 +138,14 @@ export function passwordResetOtpEmail(params: {
       ? `${params.frontendUrl.replace(/\/$/, '')}/forgot/password`
       : undefined,
     bodyHtml: `
-      <h1 style="margin:0 0 12px;font-family:Manrope,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
+      <h1 style="margin:0 0 12px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
         Reset your password
       </h1>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${BRAND.muted};">
         Hi ${name}, use this one-time verification code to reset your ${BRAND.product} password. It expires in 10 minutes.
       </p>
       <div style="text-align:center;margin:8px 0 20px;">
-        <div style="display:inline-block;background:${BRAND.background};border:1px dashed ${BRAND.accent};border-radius:12px;padding:16px 28px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:28px;font-weight:700;letter-spacing:0.28em;color:${BRAND.primary};">
+        <div style="display:inline-block;background:${BRAND.background};border:1px dashed ${BRAND.accent};border-radius:12px;padding:16px 28px;font-family:Atkinson Hyperlegible Mono,ui-monospace,monospace;font-size:28px;font-weight:700;letter-spacing:0.28em;color:${BRAND.primary};">
           ${otp}
         </div>
       </div>
@@ -170,7 +170,7 @@ export function accessRequestReceivedEmail(params: {
     preview: `Thanks for requesting access to ${BRAND.product}.`,
     frontendUrl: params.frontendUrl,
     bodyHtml: `
-      <h1 style="margin:0 0 12px;font-family:Manrope,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
+      <h1 style="margin:0 0 12px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
         Request received
       </h1>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${BRAND.muted};">
@@ -196,7 +196,7 @@ export function accessRequestStatusEmail(params: {
     preview: `Your access request status is now ${params.status}.`,
     frontendUrl: params.frontendUrl,
     bodyHtml: `
-      <h1 style="margin:0 0 12px;font-family:Manrope,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
+      <h1 style="margin:0 0 12px;font-family:Host Grotesk,Segoe UI,sans-serif;font-size:22px;font-weight:800;color:${BRAND.text};">
         Access request update
       </h1>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:${BRAND.muted};">

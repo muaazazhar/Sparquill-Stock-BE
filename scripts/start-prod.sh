@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "[NovaFlow] Applying migrations..."
+echo "[Sparquill Stock] Applying migrations..."
 node dist/database/migrate.js
 
-echo "[NovaFlow] Starting API..."
+echo "[Sparquill Stock] Starting API..."
 exec node dist/main.js

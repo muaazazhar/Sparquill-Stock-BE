@@ -1,8 +1,8 @@
 {
-  "name": "novaflow-backend",
+  "name": "sparquill-stock-backend",
   "version": "1.0.0",
-  "description": "NovaFlow inventory operations API",
-  "author": "NovaFlow",
+  "description": "Sparquill Stock inventory operations API",
+  "author": "Sparquill Stock",
   "private": true,
   "license": "MIT",
   "scripts": {

@@ -3,7 +3,7 @@ import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
 import { AppModule } from '../src/Modules/app.module';
 
-describe('NovaFlow Health (e2e)', () => {
+describe('Sparquill Stock Health (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
