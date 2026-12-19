@@ -38,7 +38,7 @@ export function getDatabaseOptions(
     port: parseInt(process.env.DB_PORT || '5432', 10),
     username: process.env.DB_USERNAME || 'postgres',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'novaflow',
+    database: process.env.DB_NAME || 'sparquill_stock',
     ssl,
     ...extras,
   };

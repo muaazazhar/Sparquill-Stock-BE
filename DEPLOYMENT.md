@@ -18,7 +18,7 @@ Migrations run automatically:
 ## 1. Railway (backend)
 
 1. Create a new Railway project and add a **PostgreSQL** plugin.
-2. Deploy this repo (`NovaFlow-BE`) as a service.
+2. Deploy this repo (`Sparquill-Stock-BE`) as a service.
 3. Railway will use `railway.toml` / `railway.json`:
    - Build: `npm install && npm run build`
    - Start: `npm run start:prod` (migrations + API)
@@ -62,7 +62,7 @@ DATABASE_URL="postgresql://..." npm run seed
 
 ## 2. Vercel (frontend)
 
-1. Import `NovaFlow-FE` in Vercel.
+1. Import `Sparquill-Stock-FE` in Vercel.
 2. Framework: Create React App.
 3. Build command: `npm run build`
 4. Output directory: `build`
