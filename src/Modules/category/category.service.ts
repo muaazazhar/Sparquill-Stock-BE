@@ -6,6 +6,7 @@ import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
 import { Category } from './entities/category.entity';
 import { ItemsService } from '../item/items.service';
+import { assertFound, assertOrgAccess, AuthUser } from 'src/common/access.util';
 
 @Injectable()
 export class CategoryService {
@@ -82,16 +83,23 @@ export class CategoryService {
     }
   }
 
-  findOne(id: number) {
-    return this.repo.findOne({
-      where: { id },
-      relations: ['parent', 'vendors', 'childern'],
-    });
+  async findOne(id: number, authUser?: AuthUser) {
+    const category = assertFound(
+      await this.repo.findOne({
+        where: { id },
+        relations: ['parent', 'vendors', 'childern', 'organization'],
+      }),
+      'Category',
+    );
+    if (authUser) {
+      assertOrgAccess(authUser, category.organization?.id, 'Category');
+    }
+    return category;
   }
 
   async update(id: number, updateData: UpdateCategoryDto, loggedInUser: any) {
     const user = await this.userService.findOne(loggedInUser.id);
-    const category = await this.repo.findOne({ where: { id } });
+    const category = await this.findOne(id, loggedInUser);
 
     if (updateData.subCategories) {
       for (const subCat of updateData.subCategories) {
@@ -108,11 +116,14 @@ export class CategoryService {
     return this.repo.save(category);
   }
 
-  async remove(id: number) {
+  async remove(id: number, authUser?: AuthUser) {
     const category = await this.repo.findOne({
       where: { id },
-      relations: { parent: true },
+      relations: { parent: true, organization: true },
     });
+    if (authUser) {
+      assertOrgAccess(authUser, category?.organization?.id, 'Category');
+    }
     if (category.parent === null) {
       const categories = await this.repo.find({
         relations: { parent: true },

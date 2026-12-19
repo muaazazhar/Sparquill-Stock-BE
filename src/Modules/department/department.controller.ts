@@ -44,20 +44,21 @@ export class DepartmentController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.departmentService.findOne(+id);
+  findOne(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.departmentService.findOne(+id, user);
   }
 
   @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() updateDepartmentDto: UpdateDepartmentDto,
+    @UserDecorator() user: any,
   ) {
-    return this.departmentService.update(+id, updateDepartmentDto);
+    return this.departmentService.update(+id, updateDepartmentDto, user);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.departmentService.remove(+id);
+  remove(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.departmentService.remove(+id, user);
   }
 }

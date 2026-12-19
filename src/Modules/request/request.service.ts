@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ForbiddenException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserService } from '../user/user.service';
@@ -6,6 +6,7 @@ import { CreateRequestDto } from './dto/create-request.dto';
 import { UpdateRequestDto } from './dto/update-request.dto';
 import { Request } from './entities/request.entity';
 import { ItemsService } from '../item/items.service';
+import { assertFound, assertOrgAccess, AuthUser } from 'src/common/access.util';
 
 @Injectable()
 export class RequestService {
@@ -140,25 +141,54 @@ export class RequestService {
     }
   }
 
-  findOne(id: number) {
-    return this.repo.findOne({
-      where: { id },
-      relations: [
-        'user',
-        'user.department',
-        'user.photo',
-        'item',
-        'item.category',
-        'item.category.parent',
-      ],
-    });
+  async findOne(id: number, authUser?: AuthUser) {
+    const request = assertFound(
+      await this.repo.findOne({
+        where: { id },
+        relations: [
+          'user',
+          'user.organization',
+          'user.department',
+          'user.photo',
+          'item',
+          'item.category',
+          'item.category.parent',
+        ],
+      }),
+      'Request',
+    );
+    this.assertAccess(authUser, request);
+    return request;
   }
 
-  async update(id: number, updateRequestDto: UpdateRequestDto, user) {
-    const request = await this.repo.findOne({
-      where: { id },
-      relations: ['item', 'user'],
-    });
+  // Requests belong to their creator's organization. Employees may only reach
+  // their own requests; org admins only their org's; superadmins any.
+  private assertAccess(authUser: AuthUser | undefined, request: Request) {
+    if (!authUser || authUser.role === 'superadmin') {
+      return;
+    }
+    if (authUser.role === 'employee') {
+      if (request.user?.id !== authUser.id) {
+        throw new ForbiddenException('You do not have access to this request');
+      }
+      return;
+    }
+    assertOrgAccess(authUser, request.user?.organization?.id, 'Request');
+  }
+
+  async update(id: number, updateRequestDto: UpdateRequestDto, user: AuthUser) {
+    const request = await this.findOne(id, user);
+    // Approving/rejecting (status, returnStatus) is an admin action, not the
+    // requester's — otherwise an employee could approve their own request.
+    if (
+      user?.role === 'employee' &&
+      (updateRequestDto.status !== undefined ||
+        updateRequestDto.returnStatus !== undefined)
+    ) {
+      throw new ForbiddenException(
+        'Only an administrator can change a request status',
+      );
+    }
     if (request.type === 'Acquire' && updateRequestDto.status === 'Approved') {
       const assigned_date = new Date().toLocaleDateString();
       await this.itemService.update(request.item.id, {
@@ -172,8 +202,8 @@ export class RequestService {
     return this.repo.save(request);
   }
 
-  async remove(id: number) {
-    const request = await this.repo.findOne({ where: { id } });
+  async remove(id: number, authUser?: AuthUser) {
+    const request = await this.findOne(id, authUser);
     return this.repo.remove(request);
   }
 }

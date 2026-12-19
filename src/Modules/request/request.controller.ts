@@ -47,8 +47,8 @@ export class RequestController {
   @UseInterceptors(ClassSerializerInterceptor)
   @Serialize(RequestDetailDto)
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.requestService.findOne(+id);
+  findOne(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.requestService.findOne(+id, user);
   }
 
   @Patch(':id')
@@ -61,7 +61,7 @@ export class RequestController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.requestService.remove(+id);
+  remove(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.requestService.remove(+id, user);
   }
 }

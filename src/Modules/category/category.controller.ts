@@ -64,8 +64,8 @@ export class CategoryController {
   @Serialize(CategoryDetailDto)
   @Roles(Role.Admin)
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.categoryService.findOne(+id);
+  findOne(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.categoryService.findOne(+id, user);
   }
 
   @Roles(Role.Admin)
@@ -80,7 +80,7 @@ export class CategoryController {
 
   @Roles(Role.Admin)
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.categoryService.remove(+id);
+  remove(@Param('id') id: string, @UserDecorator() user: any) {
+    return this.categoryService.remove(+id, user);
   }
 }
